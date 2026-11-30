@@ -76,6 +76,8 @@ texture = ExtResource("1_owq46")
 script = ExtResource("4_twyc1")
 
 [node name="HurtboxComponent" type="Area2D" parent="HealthComponent" unique_id=568989383 node_paths=PackedStringArray("health_points")]
+collision_layer = 16
+collision_mask = 2
 script = ExtResource("4_msovg")
 health_points = NodePath("..")
 
