@@ -13,4 +13,5 @@ func _ready() -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	if area is HitBox:
+		print("HurtBox detected a HitBox collision.")
 		health_points.take_damage(area.damage)

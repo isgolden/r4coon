@@ -13,6 +13,8 @@ var _last_debug_message: String = ""
 
 @onready var healthComp = $HealthComponent;
 @onready var hurtBox := $HealthComponent/HurtboxComponent;
+@onready var attackAnimPlayer: AnimationPlayer = $AnimationPlayer;
+@onready var attackMarker: Marker2D = $Attack;
 @onready var detectionShape: CollisionShape2D = $DetectionZone/CollisionShape2D;
 @onready var attackRange: CollisionShape2D = $AttackRange/CollisionShape2D;
 
@@ -71,20 +73,19 @@ func _physics_process(_delta: float) -> void:
 	if state != State.HURT:
 		update_state()
 
+	velocity = Vector2.ZERO
+
 	if behaviour == null:
-		velocity = Vector2.ZERO
 		attack_direction = Vector2.ZERO
 		move_and_slide()
 		return
 
-	var directions := get_state_directions(_delta)
-	log_behaviour_directions(directions)
-	if directions.has_movement_direction:
-		velocity = directions.movement_direction * stats.movement_speed
-	else:
-		velocity = Vector2.ZERO
-
-	attack_direction = directions.attack_direction if directions.has_attack_direction else Vector2.ZERO
+	attack_direction = global_position.direction_to(current_target.global_position) \
+		if state == State.ATTACK and is_instance_valid(current_target) \
+		else Vector2.ZERO
+	apply_behaviour(_delta)
+	velocity *= stats.movement_speed
+	log_behaviour()
 	move_and_slide()
 
 
@@ -102,28 +103,28 @@ func update_state() -> void:
 	state = State.IDLE
 
 
-func get_state_directions(delta: float) -> enemy_behaviour_directions:
+func apply_behaviour(delta: float) -> void:
 	match state:
 		State.ATTACK:
-			return behaviour.attack(self, current_target, delta)
+			behaviour.attack(self, attackAnimPlayer, current_target, attackMarker, delta)
 		State.DETECT:
-			return behaviour.detect(self, current_target, delta)
+			behaviour.detect(self, current_target, delta)
 		State.IDLE:
-			return behaviour.idle(self, null, delta)
+			behaviour.idle(self, null, delta)
 		State.HURT:
-			return behaviour.hurt(self, current_target, delta)
+			behaviour.hurt(self, current_target, delta)
 
-	push_error("Enemy has an unsupported state.")
-	return enemy_behaviour_directions.new()
+		_:
+			push_error("Enemy has an unsupported state.")
 
 
-func log_behaviour_directions(directions: enemy_behaviour_directions) -> void:
+func log_behaviour() -> void:
 	if not debug_behaviour:
 		return
 
 	var target_name := str(current_target.name) if is_instance_valid(current_target) else "none"
-	var movement := str(directions.movement_direction) if directions.has_movement_direction else "null"
-	var attack := str(directions.attack_direction) if directions.has_attack_direction else "null"
+	var movement := str(velocity) if velocity != Vector2.ZERO else "null"
+	var attack := str(attack_direction) if attack_direction != Vector2.ZERO else "null"
 	var message := "Enemy %s: state=%s target=%s movement=%s attack=%s" % [
 		name,
 		State.keys()[state],
