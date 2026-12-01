@@ -1,3 +1,5 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+testing/test.tscn
+testing/test.tscn

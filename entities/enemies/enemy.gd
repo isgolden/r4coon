@@ -1,24 +1,22 @@
 extends CharacterBody2D
 
-enum State { ATTACK, DETECT, IDLE, HURT }
-
 @export var stats : enemy_stats;
 @export var behaviour: enemy_behaviour;
 @export var debug_behaviour: bool = true;
 
-var state: State = State.IDLE
-var current_target: Node2D
+var _state_machine: enemy_state_machine = enemy_state_machine.new()
 var attack_direction: Vector2 = Vector2.ZERO
 var _last_debug_message: String = ""
 
 @onready var healthComp = $HealthComponent;
 @onready var hurtBox := $HealthComponent/HurtboxComponent;
+@onready var attackAnimPlayer: AnimationPlayer = $AnimationPlayer;
 @onready var detectionShape: CollisionShape2D = $DetectionZone/CollisionShape2D;
 @onready var attackRange: CollisionShape2D = $AttackRange/CollisionShape2D;
 
 func _ready() -> void:
 	healthComp.health = stats.max_health;
-	# hurtBox.connect("area_entered",onHit) # this should be good
+	hurtBox.area_entered.connect(onHit)
 	set_detection_zone_radius()
 	set_attack_range()
 
@@ -53,80 +51,75 @@ func set_attack_range() -> void:
 
 
 func onHit(area: Area2D) -> void:
+	if not (area is HitBox):
+		return
+
 	var source: Node = area
 	while source != null:
 		if source.is_in_group(GroupNames.PLAYER):
-			state = State.HURT
-			current_target = source as Node2D
+			_state_machine.enter_hitstun(source as Node2D, stats.hitstun_duration)
 			return
 		source = source.get_parent()
 
 
-func clear_hurt_state() -> void:
-	if state == State.HURT:
-		state = State.IDLE
+func clear_hitstun() -> void:
+	_state_machine.reset()
 
 
-func _physics_process(_delta: float) -> void:
-	if state != State.HURT:
-		update_state()
+func _physics_process(delta: float) -> void:
+	var attack_target: Node2D
+	var detection_target: Node2D
+	if not _state_machine.is_hitstunned():
+		attack_target = find_target_in_range(stats.attack_range)
+		if attack_target == null:
+			detection_target = find_target_in_range(stats.detection_zone)
+	_state_machine.update(attack_target, detection_target, delta)
+
+	velocity = Vector2.ZERO
 
 	if behaviour == null:
-		velocity = Vector2.ZERO
 		attack_direction = Vector2.ZERO
 		move_and_slide()
 		return
 
-	var directions := get_state_directions(_delta)
-	log_behaviour_directions(directions)
-	if directions.has_movement_direction:
-		velocity = directions.movement_direction * stats.movement_speed
-	else:
-		velocity = Vector2.ZERO
-
-	attack_direction = directions.attack_direction if directions.has_attack_direction else Vector2.ZERO
+	attack_direction = global_position.direction_to(_state_machine.current_target.global_position) \
+		if _state_machine.current_state == enemy_state_machine.State.ATTACK \
+		and is_instance_valid(_state_machine.current_target) \
+		else Vector2.ZERO
+	apply_behaviour(delta)
+	if not _state_machine.is_hitstunned():
+		velocity *= stats.movement_speed
+	log_behaviour()
 	move_and_slide()
 
 
-func update_state() -> void:
-	current_target = find_target_in_range(stats.attack_range)
-	if current_target != null:
-		state = State.ATTACK
-		return
+func apply_behaviour(delta: float) -> void:
+	match _state_machine.current_state:
+		enemy_state_machine.State.ATTACK:
+			behaviour.attack(self, attackAnimPlayer, _state_machine.current_target, delta)
+		enemy_state_machine.State.DETECT:
+			behaviour.detect(self, _state_machine.current_target, delta)
+		enemy_state_machine.State.IDLE:
+			behaviour.idle(self, null, delta)
+		enemy_state_machine.State.HITSTUN:
+			behaviour.hurt(self, _state_machine.current_target, delta, stats.knockback_speed)
 
-	current_target = find_target_in_range(stats.detection_zone)
-	if current_target != null:
-		state = State.DETECT
-		return
-
-	state = State.IDLE
-
-
-func get_state_directions(delta: float) -> enemy_behaviour_directions:
-	match state:
-		State.ATTACK:
-			return behaviour.attack(self, current_target, delta)
-		State.DETECT:
-			return behaviour.detect(self, current_target, delta)
-		State.IDLE:
-			return behaviour.idle(self, null, delta)
-		State.HURT:
-			return behaviour.hurt(self, current_target, delta)
-
-	push_error("Enemy has an unsupported state.")
-	return enemy_behaviour_directions.new()
+		_:
+			push_error("Enemy state machine returned an unsupported state.")
 
 
-func log_behaviour_directions(directions: enemy_behaviour_directions) -> void:
+func log_behaviour() -> void:
 	if not debug_behaviour:
 		return
 
-	var target_name := str(current_target.name) if is_instance_valid(current_target) else "none"
-	var movement := str(directions.movement_direction) if directions.has_movement_direction else "null"
-	var attack := str(directions.attack_direction) if directions.has_attack_direction else "null"
+	var target_name := str(_state_machine.current_target.name) \
+		if is_instance_valid(_state_machine.current_target) \
+		else "none"
+	var movement := str(velocity) if velocity != Vector2.ZERO else "null"
+	var attack := str(attack_direction) if attack_direction != Vector2.ZERO else "null"
 	var message := "Enemy %s: state=%s target=%s movement=%s attack=%s" % [
 		name,
-		State.keys()[state],
+		_state_machine.get_state_name(),
 		target_name,
 		movement,
 		attack,
