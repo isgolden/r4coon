@@ -13,6 +13,7 @@ var _last_debug_message: String = ""
 @onready var attackAnimPlayer: AnimationPlayer = $AnimationPlayer;
 @onready var detectionShape: CollisionShape2D = $DetectionZone/CollisionShape2D;
 @onready var attackRange: CollisionShape2D = $AttackRange/CollisionShape2D;
+@onready var attackMarker: Marker2D = $Attack;
 
 func _ready() -> void:
 	healthComp.health = stats.max_health;
@@ -96,7 +97,7 @@ func _physics_process(delta: float) -> void:
 func apply_behaviour(delta: float) -> void:
 	match _state_machine.current_state:
 		enemy_state_machine.State.ATTACK:
-			behaviour.attack(self, attackAnimPlayer, _state_machine.current_target, delta)
+			behaviour.attack(self, attackAnimPlayer, _state_machine.current_target, delta, attackMarker)
 		enemy_state_machine.State.DETECT:
 			behaviour.detect(self, _state_machine.current_target, delta)
 		enemy_state_machine.State.IDLE:

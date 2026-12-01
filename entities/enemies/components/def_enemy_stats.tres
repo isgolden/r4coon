@@ -4,4 +4,6 @@
 
 [resource]
 script = ExtResource("1_el0sw")
+attack_range = 500.0
+detection_zone = 700.0
 metadata/_custom_type_script = "uid://5xw3yskh1tgu"
