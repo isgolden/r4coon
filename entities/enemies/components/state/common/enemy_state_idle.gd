@@ -1,0 +1,2 @@
+extends enemy_state
+class_name enemy_state_idle
