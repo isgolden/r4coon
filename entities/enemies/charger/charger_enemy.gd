@@ -1,0 +1,2 @@
+extends enemy
+class_name charger_enemy

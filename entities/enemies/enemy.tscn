@@ -2,10 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://cdg5gf7n3jbd2" path="res://icon.svg" id="1_owq46"]
 [ext_resource type="Script" uid="uid://brvnrsvxvpwkq" path="res://entities/enemies/enemy.gd" id="1_wqcwe"]
-[ext_resource type="Resource" uid="uid://bgy15sxvwx1rp" path="res://entities/enemies/components/def_enemy_stats.tres" id="2_5lf1o"]
+[ext_resource type="Script" path="res://entities/enemies/components/stats/enemy_stats.gd" id="2_enemy_stats_script"]
 [ext_resource type="Script" uid="uid://dx0ssnn50kqnl" path="res://components/hurt_box.gd" id="4_msovg"]
 [ext_resource type="Script" uid="uid://busegtelrw8nl" path="res://components/health_points.gd" id="4_twyc1"]
 [ext_resource type="Script" uid="uid://dsgnv8wpn1nk7" path="res://components/hit_box.gd" id="6_w4yt1"]
+[ext_resource type="Script" path="res://entities/enemies/components/behaviour/enemy_behaviour_controller.gd" id="7_behaviour_controller"]
+
+[sub_resource type="Resource" id="Resource_enemy_stats"]
+script = ExtResource("2_enemy_stats_script")
 
 [sub_resource type="Animation" id="Animation_w4yt1"]
 length = 0.001
@@ -58,8 +62,11 @@ radius = 48.0
 
 [node name="enemy" type="CharacterBody2D" unique_id=1571062750]
 script = ExtResource("1_wqcwe")
-stats = ExtResource("2_5lf1o")
+stats = SubResource("Resource_enemy_stats")
 debug_behaviour = null
+
+[node name="BehaviourController" type="Node" parent="."]
+script = ExtResource("7_behaviour_controller")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1708583225]
 root_node = NodePath("../Attack")
