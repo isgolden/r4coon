@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" uid="uid://dnpjedhxiulg2" path="res://entities/enemies/enemy.tscn" id="1_base"]
-[ext_resource type="Script" path="res://entities/enemies/ranger/ranger_enemy.gd" id="2_enemy_script"]
-[ext_resource type="Script" path="res://entities/enemies/ranger/components/behaviour/ranger_enemy_behaviour_controller.gd" id="3_controller"]
+[ext_resource type="Script" path="res://entities/enemies/enemy types/ranger/ranger_enemy.gd" id="2_enemy_script"]
+[ext_resource type="Script" path="res://entities/enemies/enemy types/ranger/components/behaviour/ranger_enemy_behaviour_controller.gd" id="3_controller"]
 
 [node name="Ranger" instance=ExtResource("1_base")]
 script = ExtResource("2_enemy_script")

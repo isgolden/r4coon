@@ -7,12 +7,8 @@ var _enemy_body: CharacterBody2D
 var _stats: enemy_stats
 var _behaviour: enemy_behaviour
 var _debug_behaviour: bool
-var _health_component: HealthPoints
 var _hurtbox: Area2D
 var _attack_animation_player: AnimationPlayer
-var _detection_shape: CollisionShape2D
-var _attack_range_shape: CollisionShape2D
-var _attack_marker: Marker2D
 var _state_machine: enemy_state_machine = enemy_state_machine.new()
 var _idle_state: enemy_state
 var _detect_state: enemy_state
@@ -29,35 +25,22 @@ func setup(
 	stats: enemy_stats,
 	behaviour: enemy_behaviour,
 	debug_behaviour: bool,
-	health_component: HealthPoints,
 	hurtbox: Area2D,
-	attack_animation_player: AnimationPlayer,
-	detection_shape: CollisionShape2D,
-	attack_range_shape: CollisionShape2D,
-	attack_marker: Marker2D,
-	charge_hitbox_shape: CollisionShape2D
+	attack_animation_player: AnimationPlayer
 ) -> enemy_behaviour:
 	_enemy_body = enemy_body
 	_stats = stats
 	_behaviour = behaviour if behaviour != null else _get_default_behaviour()
 	_debug_behaviour = debug_behaviour
-	_health_component = health_component
 	_hurtbox = hurtbox
 	_attack_animation_player = attack_animation_player
-	_detection_shape = detection_shape
-	_attack_range_shape = attack_range_shape
-	_attack_marker = attack_marker
 
-	if _enemy_body == null or _stats == null or _health_component == null or _hurtbox == null:
-		push_error("EnemyBehaviourController requires an enemy, stats, health component, and hurtbox.")
+	if _enemy_body == null or _stats == null or _hurtbox == null:
+		push_error("EnemyBehaviourController requires an enemy, stats, and hurtbox.")
 		return null
 
-	_health_component.health = _stats.max_health
 	_hurtbox.area_entered.connect(_on_hurtbox_area_entered)
-	_configure_enemy_specific_nodes(charge_hitbox_shape)
 	_configure_states()
-	_configure_detection_range()
-	_configure_attack_range()
 	_is_configured = true
 	return _behaviour
 
@@ -89,50 +72,12 @@ func _get_default_behaviour() -> enemy_behaviour:
 	return null
 
 
-func _configure_enemy_specific_nodes(_charge_hitbox_shape: CollisionShape2D) -> void:
-	pass
-
-
-func _get_charge_hitbox_shape() -> CollisionShape2D:
-	return null
-
-
 func _get_close_range() -> float:
 	return _stats.attack_range
 
 
 func _get_detection_range() -> float:
 	return _stats.detection_zone
-
-
-func _configure_detection_range() -> void:
-	var circle_shape := _detection_shape.shape as CircleShape2D
-	if circle_shape == null:
-		push_error("DetectionZone CollisionShape2D must use a CircleShape2D.")
-		return
-
-	circle_shape = circle_shape.duplicate() as CircleShape2D
-	if circle_shape == null:
-		push_error("Failed to duplicate the DetectionZone CircleShape2D.")
-		return
-
-	_detection_shape.shape = circle_shape
-	circle_shape.radius = maxf(_get_detection_range(), 0.0)
-
-
-func _configure_attack_range() -> void:
-	var circle_shape := _attack_range_shape.shape as CircleShape2D
-	if circle_shape == null:
-		push_error("Attack Range CollisionShape2D must use a CircleShape2D.")
-		return
-
-	circle_shape = circle_shape.duplicate() as CircleShape2D
-	if circle_shape == null:
-		push_error("Failed to duplicate the Attack Range CircleShape2D.")
-		return
-
-	_attack_range_shape.shape = circle_shape
-	circle_shape.radius = maxf(_get_close_range(), 0.0)
 
 
 func _on_hurtbox_area_entered(area: Area2D) -> void:
@@ -213,9 +158,6 @@ func _create_context(target: Node2D, delta: float) -> enemy_state_context:
 		delta,
 		_stats.knockback_speed,
 		_attack_animation_player,
-		_attack_marker,
-		_get_detection_range(),
-		_get_charge_hitbox_shape(),
 		_state_machine.state_data
 	)
 
