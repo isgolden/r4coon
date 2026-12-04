@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="charger_enemy_stats" format=3 uid="uid://djdnsktxx5va3"]
+
+[ext_resource type="Script" uid="uid://d2gfrmsc30dvf" path="res://entities/enemies/enemy types/charger/components/stats/charger_enemy_stats.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+detection_zone = 800.0
+slam_range = 120.0
+charge_speed_multiplier = 6.0
+movement_speed = 40.0

@@ -10,10 +10,6 @@ class_name enemy
 @onready var attack_animation_player: AnimationPlayer = $AnimationPlayer
 @onready var detection_shape: CollisionShape2D = $DetectionZone/CollisionShape2D
 @onready var attack_range_shape: CollisionShape2D = $AttackRange/CollisionShape2D
-@onready var attack_marker: Marker2D = $Attack
-@onready var charge_hitbox_shape: CollisionShape2D = get_node_or_null(
-	"ChargeHitBox/CollisionShape2D"
-)
 @onready var behaviour_controller: enemy_behaviour_controller = $BehaviourController
 
 var attack_direction: Vector2:
@@ -24,16 +20,46 @@ var attack_direction: Vector2:
 
 
 func _ready() -> void:
+	if stats == null:
+		push_error("Enemy requires an enemy_stats resource.")
+		return
+	if health_component == null or hurtbox == null or attack_animation_player == null or behaviour_controller == null:
+		push_error("Enemy scene is missing required setup nodes.")
+		return
+
+	health_component.health = stats.max_health
+	attack_animation_player.speed_scale = stats.attack_speed
+	_configure_circle_shape_radius(detection_shape, stats.detection_zone, "DetectionZone")
+	_configure_circle_shape_radius(attack_range_shape, stats.attack_range, "AttackRange")
+
 	behaviour = behaviour_controller.setup(
 		self,
 		stats,
 		behaviour,
 		debug_behaviour,
-		health_component,
 		hurtbox,
-		attack_animation_player,
-		detection_shape,
-		attack_range_shape,
-		attack_marker,
-		charge_hitbox_shape
+		attack_animation_player
 	)
+
+
+func _configure_circle_shape_radius(
+	collision_shape: CollisionShape2D,
+	radius: float,
+	shape_name: String
+) -> void:
+	if collision_shape == null or collision_shape.shape == null:
+		push_error("%s must contain a CollisionShape2D with a shape." % shape_name)
+		return
+
+	var circle_shape := collision_shape.shape as CircleShape2D
+	if circle_shape == null:
+		push_error("%s CollisionShape2D must use a CircleShape2D." % shape_name)
+		return
+
+	circle_shape = circle_shape.duplicate() as CircleShape2D
+	if circle_shape == null:
+		push_error("Failed to duplicate the %s CircleShape2D." % shape_name)
+		return
+
+	collision_shape.shape = circle_shape
+	circle_shape.radius = maxf(radius, 0.0)

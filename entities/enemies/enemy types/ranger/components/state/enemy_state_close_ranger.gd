@@ -10,16 +10,21 @@ const DEFAULT_PROJECTILE_SCENE: PackedScene = preload("res://entities/projectile
 
 
 func update(context: enemy_state_context) -> void:
-	var target := context.target
+	var ranger_context := context as enemy_state_context_ranger
+	if ranger_context == null:
+		push_error("Ranger close state requires an enemy_state_context_ranger.")
+		return
+
+	var target := ranger_context.target
 	if target == null:
 		return
 
-	context.face_target()
-	var cooldown_timer := context.get_or_create_timer("RangerAttackCooldown")
+	ranger_context.face_target()
+	var cooldown_timer := ranger_context.get_or_create_timer("RangerAttackCooldown")
 	if cooldown_timer == null or not cooldown_timer.is_stopped():
 		return
 
-	if not context.fire_projectile(projectile_scene, projectile_speed, projectile_damage):
+	if not ranger_context.fire_projectile(projectile_scene, projectile_speed, projectile_damage):
 		return
 
 	cooldown_timer.wait_time = maxf(attack_cooldown, 0.01)

@@ -1,7 +1,7 @@
 extends enemy_state
 class_name enemy_state_close_charger
 
-@export var slam_range: float = 80.0
+var slam_range: float
 
 
 func update(context: enemy_state_context) -> void:
