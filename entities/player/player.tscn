@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://dx0ssnn50kqnl" path="res://components/hurt_box.gd" id="5_fkugw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n1hwo"]
-size = Vector2(128, 128)
+size = Vector2(64, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dkoe3"]
 

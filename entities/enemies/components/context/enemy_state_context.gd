@@ -27,7 +27,22 @@ func _init(
 
 func face_target() -> void:
 	if _owner_body != null and target != null:
-		_owner_body.look_at(target.global_position)
+		var enemy_body := _owner_body as enemy
+		if enemy_body != null:
+			enemy_body.rotate_toward_target(target, delta)
+		else:
+			_owner_body.look_at(target.global_position)
+
+
+func face_direction(direction: Vector2) -> void:
+	if _owner_body == null or direction.length_squared() == 0.0:
+		return
+
+	var enemy_body := _owner_body as enemy
+	if enemy_body != null:
+		enemy_body.rotate_toward_direction(direction, delta)
+	else:
+		_owner_body.global_rotation = direction.angle()
 
 
 func move_toward_target() -> void:
@@ -74,6 +89,10 @@ func is_animation_playing(animation_name: StringName) -> bool:
 	return _animation_player != null \
 		and _animation_player.is_playing() \
 		and _animation_player.current_animation == animation_name
+
+
+func has_animation(animation_name: StringName) -> bool:
+	return _animation_player != null and _animation_player.has_animation(animation_name)
 
 
 func knockback_from_target() -> void:

@@ -3,6 +3,8 @@ class_name enemy_state_context_charger
 
 var detection_zone: CollisionShape2D
 var detection_range: float
+var last_known_player_position: Vector2
+var has_last_known_player_position: bool
 var _charge_hitbox_shape: CollisionShape2D
 
 
@@ -14,7 +16,9 @@ func _init(
 	body_animation_player: AnimationPlayer,
 	body_detection_zone: CollisionShape2D,
 	body_charge_hitbox_shape: CollisionShape2D,
-	enemy_state_data: Dictionary
+	enemy_state_data: Dictionary,
+	last_player_position: Vector2,
+	has_last_player_position: bool
 ) -> void:
 	super(
 		body,
@@ -26,6 +30,8 @@ func _init(
 	)
 	detection_zone = body_detection_zone
 	_charge_hitbox_shape = body_charge_hitbox_shape
+	last_known_player_position = last_player_position
+	has_last_known_player_position = has_last_player_position
 	if detection_zone == null:
 		push_error("Charger requires a DetectionZone CollisionShape2D.")
 		return

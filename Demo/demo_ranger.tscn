@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dyjfxigjbep7a"]
+
+[ext_resource type="PackedScene" uid="uid://cw5o21jsumj46" path="res://entities/player/player.tscn" id="1_be07t"]
+[ext_resource type="PackedScene" uid="uid://bocio4x852nq5" path="res://entities/enemies/enemy types/ranger/ranger_enemy.tscn" id="2_el8b8"]
+
+[node name="DemoRanger" type="Node2D" unique_id=28110058]
+
+[node name="Player" parent="." unique_id=201047894 instance=ExtResource("1_be07t")]
+position = Vector2(280, 215)
+
+[node name="Ranger" parent="." unique_id=1440124617 instance=ExtResource("2_el8b8")]
+position = Vector2(1534, 741)
