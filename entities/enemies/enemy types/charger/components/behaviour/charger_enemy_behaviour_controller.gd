@@ -3,6 +3,8 @@ class_name charger_enemy_behaviour_controller
 
 var charge_hitbox_shape: CollisionShape2D
 var detection_shape: CollisionShape2D
+var _last_known_player_position: Vector2
+var _has_last_known_player_position: bool = false
 
 
 func _get_default_behaviour() -> enemy_behaviour:
@@ -26,6 +28,10 @@ func _get_close_range() -> float:
 
 func _create_context(target: Node2D, delta: float) -> enemy_state_context:
 	var valid_target := target if is_instance_valid(target) else null
+	if valid_target != null:
+		_last_known_player_position = valid_target.global_position
+		_has_last_known_player_position = true
+
 	return enemy_state_context_charger.new(
 		_enemy_body,
 		valid_target,
@@ -34,5 +40,7 @@ func _create_context(target: Node2D, delta: float) -> enemy_state_context:
 		_attack_animation_player,
 		detection_shape,
 		charge_hitbox_shape,
-		_state_machine.state_data
+		_state_machine.state_data,
+		_last_known_player_position,
+		_has_last_known_player_position
 	)

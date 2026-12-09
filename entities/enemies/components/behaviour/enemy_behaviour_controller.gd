@@ -80,6 +80,10 @@ func _get_detection_range() -> float:
 	return _stats.detection_zone
 
 
+func _get_attack_direction_state() -> enemy_state:
+	return _close_state
+
+
 func _on_hurtbox_area_entered(area: Area2D) -> void:
 	if not (area is HitBox):
 		return
@@ -139,7 +143,7 @@ func _physics_process(delta: float) -> void:
 
 	_state_machine.update(next_state, _create_context(target, delta))
 	attack_direction = _enemy_body.global_position.direction_to(_state_machine.current_target.global_position) \
-		if _state_machine.current_state == _close_state \
+		if _state_machine.current_state == _get_attack_direction_state() \
 		and is_instance_valid(_state_machine.current_target) \
 		else Vector2.ZERO
 

@@ -19,6 +19,25 @@ var attack_direction: Vector2:
 			else Vector2.ZERO
 
 
+func rotate_toward_target(target: Node2D, delta: float) -> void:
+	if target == null:
+		return
+
+	var direction := target.global_position - global_position
+	rotate_toward_direction(direction, delta)
+
+
+func rotate_toward_direction(direction: Vector2, delta: float) -> void:
+	if direction.length_squared() == 0.0:
+		return
+
+	global_rotation = rotate_toward(
+		global_rotation,
+		direction.angle(),
+		maxf(stats.max_rotation_speed, 0.0) * delta
+	)
+
+
 func _ready() -> void:
 	if stats == null:
 		push_error("Enemy requires an enemy_stats resource.")
