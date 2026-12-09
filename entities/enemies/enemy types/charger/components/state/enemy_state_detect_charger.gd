@@ -3,7 +3,6 @@ class_name enemy_state_detect_charger
 
 const WINDUP_REMAINING := &"charger_windup_remaining"
 const CHARGING := &"charger_is_charging"
-const CHARGE_COMPLETE := &"charger_charge_complete"
 const CHARGE_DIRECTION := &"charger_charge_direction"
 const CHARGE_ORIGIN := &"charger_charge_origin"
 
@@ -18,7 +17,6 @@ func enter(context: enemy_state_context) -> void:
 
 	charger_context.state_data[WINDUP_REMAINING] = maxf(windup_delay, 0.0)
 	charger_context.state_data[CHARGING] = false
-	charger_context.state_data[CHARGE_COMPLETE] = false
 	charger_context.set_charge_hitbox_active(false)
 
 
@@ -31,7 +29,7 @@ func update(context: enemy_state_context) -> void:
 		_update_charge(charger_context)
 		return
 
-	if bool(charger_context.state_data.get(CHARGE_COMPLETE, false)) or charger_context.target == null:
+	if charger_context.target == null:
 		return
 
 	charger_context.face_target()
@@ -45,7 +43,7 @@ func update(context: enemy_state_context) -> void:
 
 	var direction := charger_context.direction_to_target()
 	if direction.length_squared() == 0.0:
-		charger_context.state_data[CHARGE_COMPLETE] = true
+		charger_context.state_data[WINDUP_REMAINING] = maxf(windup_delay, 0.0)
 		return
 
 	charger_context.state_data[CHARGE_DIRECTION] = direction
@@ -60,7 +58,7 @@ func _update_charge(context: enemy_state_context_charger) -> void:
 	var distance_travelled := origin.distance_to(context.owner_position())
 	if context.has_collided() or distance_travelled >= maxf(context.detection_range, 0.0):
 		context.state_data[CHARGING] = false
-		context.state_data[CHARGE_COMPLETE] = true
+		context.state_data[WINDUP_REMAINING] = maxf(windup_delay, 0.0)
 		context.stop_moving()
 		context.set_charge_hitbox_active(false)
 		return

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ranger_enemy_stats" format=3 uid="uid://clfh5e4vl0efb"]
+
+[ext_resource type="Script" uid="uid://bbsqcc88tv8fy" path="res://entities/enemies/enemy types/ranger/components/stats/ranger_enemy_stats.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://b2c5te438n5mr" path="res://entities/projectiles/ranger_projectile.tscn" id="2_projectile"]
+
+[resource]
+script = ExtResource("1_script")
+movement_speed = 45.0
+attack_range = 1000.0
+detection_zone = 300.0
+max_rotation_speed = 3.0

@@ -2,6 +2,7 @@ extends enemy_state_context
 class_name enemy_state_context_ranger
 
 var _attack_marker: Marker2D
+var last_detected_direction: Vector2 = Vector2.ZERO
 
 
 func _init(
@@ -46,7 +47,7 @@ func fire_projectile(scene: PackedScene, speed: float, damage: float) -> bool:
 	if _owner_body == null or target == null or _attack_marker == null:
 		return false
 	if scene == null:
-		push_error("Enemy close state requires a projectile scene.")
+		push_error("Ranger state requires a projectile scene.")
 		return false
 
 	var direction := target.global_position - _attack_marker.global_position

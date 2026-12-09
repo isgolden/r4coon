@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dsgnv8wpn1nk7" path="res://components/hit_box.gd" id="3_hit_box"]
 [ext_resource type="Script" uid="uid://b4npkcmoixxfi" path="res://entities/enemies/enemy types/charger/components/behaviour/charger_enemy_behaviour_controller.gd" id="4_controller"]
 [ext_resource type="Resource" uid="uid://djdnsktxx5va3" path="res://entities/enemies/enemy types/charger/components/stats/charger_enemy_stats.tres" id="5_charger_stats"]
+[ext_resource type="AnimationLibrary" uid="uid://d3k3cm8e2jewp" path="res://entities/enemies/enemy types/charger/components/animations/animations_charger.res" id="5_qe5wi"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_71mgs"]
 radius = 150.0
@@ -17,6 +18,9 @@ stats = ExtResource("5_charger_stats")
 
 [node name="BehaviourController" parent="." index="0"]
 script = ExtResource("4_controller")
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1708583225]
+libraries/animations_charger = ExtResource("5_qe5wi")
 
 [node name="Attack" parent="." index="7" unique_id=1400081767]
 position = Vector2(0, 0)

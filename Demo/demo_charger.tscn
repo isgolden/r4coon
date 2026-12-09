@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cqwgoqgg102e"]
+
+[ext_resource type="PackedScene" uid="uid://cw5o21jsumj46" path="res://entities/player/player.tscn" id="1_0770s"]
+[ext_resource type="PackedScene" uid="uid://d3gkh3oblsllj" path="res://entities/enemies/enemy types/charger/charger_enemy.tscn" id="2_kwlka"]
+
+[node name="DemoCharger" type="Node2D" unique_id=1294917390]
+
+[node name="Player" parent="." unique_id=201047894 instance=ExtResource("1_0770s")]
+position = Vector2(225, 185)
+
+[node name="Charger" parent="." unique_id=703497338 instance=ExtResource("2_kwlka")]
+position = Vector2(1575, 709)

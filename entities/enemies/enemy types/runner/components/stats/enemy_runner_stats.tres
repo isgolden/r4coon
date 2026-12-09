@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="enemy_stats" format=3 uid="uid://dcw1ny72whe6r"]
+
+[ext_resource type="Script" uid="uid://5xw3yskh1tgu" path="res://entities/enemies/components/stats/enemy_stats.gd" id="1_i54n2"]
+
+[resource]
+script = ExtResource("1_i54n2")
+movement_speed = 240.0
+detection_zone = 1000.0
+max_rotation_speed = 8.0
+metadata/_custom_type_script = "uid://5xw3yskh1tgu"

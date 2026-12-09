@@ -4,7 +4,11 @@
 
 [resource]
 script = ExtResource("1_script")
-detection_zone = 800.0
-slam_range = 120.0
-charge_speed_multiplier = 6.0
-movement_speed = 40.0
+charge_range = 400.0
+slam_range = 200.0
+windup_delay = 2.0
+charge_speed_multiplier = 8.0
+charge_hitbox_size = 128.0
+movement_speed = 60.0
+detection_zone = 1000.0
+max_rotation_speed = 2.0
