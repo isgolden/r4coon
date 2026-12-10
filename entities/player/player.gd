@@ -8,13 +8,20 @@ var handleInp : input_handler = inputHandler.new();
 @export var stats : player_stats;
 
 @onready var healthComp = $HealthComponent;
+@onready var weapon_deck: WeaponDeck = $WeaponDeck
 
 func _ready():
 	add_to_group(GroupNames.PLAYER)
 	handleInp.pStats = stats;
+	handleInp.attack_pressed.connect(attack)
 	healthComp.health = stats.maxHealth; # i think this is what you mean, better to depend on one stat block rather than share it right?
 
+func attack() -> bool:
+	return weapon_deck.attack()
+
 func _physics_process(delta: float) -> void:
+	if not handleInp.mVec.is_zero_approx():
+		rotation = handleInp.mVec.angle()
 	velocity = handleInp.mVec*delta*1000;
 	move_and_slide(); # temp, unless its all we need
 	

@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://cm350257nr2ov" path="res://entities/player/components/def_player_stats.tres" id="2_sglur"]
 [ext_resource type="Script" uid="uid://busegtelrw8nl" path="res://components/health_points.gd" id="4_bls4j"]
 [ext_resource type="Script" uid="uid://dx0ssnn50kqnl" path="res://components/hurt_box.gd" id="5_fkugw"]
+[ext_resource type="PackedScene" path="res://entities/weapons/weapon_deck.tscn" id="6_weapon_deck"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n1hwo"]
 size = Vector2(64, 64)
@@ -29,6 +30,9 @@ shape = SubResource("RectangleShape2D_dkoe3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1637189000]
 texture = ExtResource("2_abrql")
+
+[node name="WeaponDeck" parent="." unique_id=1471963205 instance=ExtResource("6_weapon_deck")]
+position = Vector2(64, 0)
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1736188463]
 script = ExtResource("4_bls4j")

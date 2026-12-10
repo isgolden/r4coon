@@ -1,5 +1,7 @@
 class_name input_handler
 
+signal attack_pressed
+
 @export var pStats : player_stats
 
 @export var mVec : Vector2 = Vector2(0,0);
@@ -10,10 +12,11 @@ class_name input_handler
 var dis = 0;
 
 func handle_input() -> void:
-	if not Input.is_anything_pressed():
-		return
+	if Input.is_action_just_pressed("attack"):
+		attack_pressed.emit()
+
 	mVec = Input.get_vector("left","right","up","down");
-	if(mVec.y == 0 and mVec.x == 0):
+	if mVec.is_zero_approx():
 		return
 	dis = sqrt(mVec.x*mVec.x+mVec.y*mVec.y); # not predividing in case we ever need dis in the future
 	mVec.x /= dis;
