@@ -104,8 +104,8 @@ centered = false
 offset = Vector2(-421.465, 0)
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1742128734]
-collision_layer = 8
-collision_mask = 4
+collision_layer = 2
+collision_mask = 16
 script = ExtResource("2_hitbox")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1355353956]

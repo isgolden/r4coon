@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/weapon_deck.gd" id="1_deck"]
+[ext_resource type="Script" path="res://entities/weapons/weapon_socket.gd" id="2_socket"]
+
+[node name="WeaponDeck" type="Node2D"]
+script = ExtResource("1_deck")
+
+[node name="WeaponSocket" type="Node2D" parent="."]
+script = ExtResource("2_socket")

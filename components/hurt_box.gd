@@ -13,5 +13,6 @@ func _ready() -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	if area is HitBox:
-		print("HurtBox detected a HitBox collision.")
+		var hit_entity := health_points.get_parent()
+		print("%s was hit for %.1f damage." % [hit_entity.name, area.damage])
 		health_points.take_damage(area.damage)

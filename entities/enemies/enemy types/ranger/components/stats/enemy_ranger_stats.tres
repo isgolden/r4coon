@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+max_health = 1.0
 movement_speed = 45.0
 attack_range = 1000.0
 detection_zone = 300.0

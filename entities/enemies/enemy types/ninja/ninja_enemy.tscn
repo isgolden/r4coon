@@ -9,6 +9,7 @@
 script = ExtResource("4_stats_script")
 teleport_range = 800.0
 attack_charge_duration = 1.5
+max_health = 5.0
 movement_speed = 120.0
 attack_range = 800.0
 detection_zone = 1000.0
@@ -20,10 +21,10 @@ radius = 80.0
 script = ExtResource("2_enemy_script")
 stats = SubResource("Resource_ninja_stats")
 
-[node name="BehaviourController" parent="." index="0"]
+[node name="BehaviourController" parent="." index="0" unique_id=764280859]
 script = ExtResource("3_controller")
 
-[node name="Attack" parent="." index="7" unique_id=1400081767]
+[node name="Attack" parent="." index="8" unique_id=1400081767]
 position = Vector2(0, 0)
 
 [node name="CollisionShape2D" parent="Attack/HitBox" parent_id_path=PackedInt32Array(1540015141) index="0" unique_id=1595076553]
