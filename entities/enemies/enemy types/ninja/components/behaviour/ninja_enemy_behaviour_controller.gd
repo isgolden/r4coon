@@ -38,8 +38,8 @@ func _get_default_behaviour() -> enemy_behaviour:
 	var behaviour := ninja_enemy_behaviour.new()
 	var close_state := behaviour.close_state as enemy_state_close_ninja
 	close_state.teleport_range = ninja_stats.teleport_range
-	close_state.slash_duration = ninja_stats.slash_duration
-	close_state.charge_duration = ninja_stats.attack_charge_duration
+	close_state.teleport_spacing = ninja_stats.teleport_spacing
+	close_state.charge_duration = ninja_stats.teleport_charge_duration
 	close_state.retreat_delay = ninja_stats.retreat_delay
 
 	var idle_state := behaviour.idle_state as enemy_state_idle_ninja

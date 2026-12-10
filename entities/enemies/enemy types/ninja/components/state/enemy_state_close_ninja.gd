@@ -7,10 +7,11 @@ const WINDUP := &"windup"
 const SLASH := &"slash"
 const RETREAT_WAIT := &"retreat_wait"
 const RETREAT := &"retreat"
+const ATTACK_ANIMATION := &"animations_ninja/ATTACK"
 
 var teleport_range: float
+var teleport_spacing: float
 var charge_duration: float
-var slash_duration: float
 var retreat_delay: float
 
 
@@ -39,16 +40,16 @@ func update(context: enemy_state_context) -> void:
 		WINDUP:
 			ninja_context.stop_moving()
 			if _count_down(ninja_context):
+				var approach_distance := maxf(teleport_spacing, 0.0)
 				ninja_context.teleport_near_target(
-					teleport_range,
-					minf(48.0, teleport_range)
+					maxf(teleport_range, 0.0) + approach_distance,
+					approach_distance
 				)
-				ninja_context.play_animation(&"attack")
+				ninja_context.play_animation(ATTACK_ANIMATION)
 				ninja_context.state_data[PHASE] = SLASH
-				ninja_context.state_data[REMAINING] = maxf(slash_duration, 0.0)
 		SLASH:
 			ninja_context.stop_moving()
-			if _count_down(ninja_context):
+			if not ninja_context.is_animation_playing(ATTACK_ANIMATION):
 				ninja_context.play_animation(&"RESET")
 				ninja_context.state_data[PHASE] = RETREAT_WAIT
 				ninja_context.state_data[REMAINING] = maxf(retreat_delay, 0.0)

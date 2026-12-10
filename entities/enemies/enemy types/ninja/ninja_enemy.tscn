@@ -4,14 +4,16 @@
 [ext_resource type="Script" uid="uid://cx874s5ht5gjv" path="res://entities/enemies/enemy types/ninja/ninja_enemy.gd" id="2_enemy_script"]
 [ext_resource type="Script" uid="uid://b4ypftdd1bvqt" path="res://entities/enemies/enemy types/ninja/components/behaviour/ninja_enemy_behaviour_controller.gd" id="3_controller"]
 [ext_resource type="Script" uid="uid://cj8r57es8lopt" path="res://entities/enemies/enemy types/ninja/components/stats/ninja_enemy_stats.gd" id="4_stats_script"]
+[ext_resource type="AnimationLibrary" uid="uid://ml3xjyoxx257" path="res://entities/enemies/enemy types/ninja/components/animations/animations_ninja.res" id="5_554uu"]
 
 [sub_resource type="Resource" id="Resource_ninja_stats"]
 script = ExtResource("4_stats_script")
-teleport_range = 800.0
-attack_charge_duration = 1.5
-movement_speed = 120.0
+teleport_spacing = 100.0
+max_health = 5.0
+movement_speed = 150.0
+hitstun_duration = 0.5
 attack_range = 800.0
-detection_zone = 1000.0
+detection_zone = 1200.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ninja_slash"]
 radius = 80.0
@@ -23,7 +25,10 @@ stats = SubResource("Resource_ninja_stats")
 [node name="BehaviourController" parent="." index="0"]
 script = ExtResource("3_controller")
 
-[node name="Attack" parent="." index="7" unique_id=1400081767]
+[node name="AnimationPlayer" parent="." index="1" unique_id=1708583225]
+libraries/animations_ninja = ExtResource("5_554uu")
+
+[node name="Attack" parent="." index="8" unique_id=1400081767]
 position = Vector2(0, 0)
 
 [node name="CollisionShape2D" parent="Attack/HitBox" parent_id_path=PackedInt32Array(1540015141) index="0" unique_id=1595076553]

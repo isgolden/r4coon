@@ -31,11 +31,8 @@ func teleport_near_target(max_distance: float, approach_distance: float) -> void
 	if _owner_body == null or target == null:
 		return
 
-	var away_from_target := target.global_position.direction_to(_owner_body.global_position)
-	if away_from_target.length_squared() == 0.0:
-		away_from_target = Vector2.RIGHT
-
-	var destination := target.global_position + away_from_target * maxf(approach_distance, 0.0)
+	var behind_direction := -Vector2.RIGHT.rotated(target.global_rotation)
+	var destination := target.global_position + behind_direction * maxf(approach_distance, 0.0)
 	var teleport_vector := destination - _owner_body.global_position
 	var allowed_distance := maxf(max_distance, 0.0)
 	if teleport_vector.length() > allowed_distance:
