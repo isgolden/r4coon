@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MeleeWeaponDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/melee_weapon_definition.gd" id="1_definition"]
+[ext_resource type="Texture2D" path="res://assets/placeholders/306121.svg" id="2_texture"]
+
+[resource]
+script = ExtResource("1_definition")
+id = &"training_blade"
+display_name = "Training Blade"
+texture = ExtResource("2_texture")
+card = ExtResource("2_texture")
+base_damage = 1.0
+base_speed = 1.0
+grip_offset = Vector2(0, 0)
+reach = 64.0
+swing_duration = 0.4

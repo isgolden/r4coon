@@ -2,11 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://cdg5gf7n3jbd2" path="res://icon.svg" id="1_owq46"]
 [ext_resource type="Script" uid="uid://brvnrsvxvpwkq" path="res://entities/enemies/enemy.gd" id="1_wqcwe"]
-[ext_resource type="Script" path="res://entities/enemies/components/stats/enemy_stats.gd" id="2_enemy_stats_script"]
+[ext_resource type="Script" uid="uid://5xw3yskh1tgu" path="res://entities/enemies/components/stats/enemy_stats.gd" id="2_enemy_stats_script"]
 [ext_resource type="Script" uid="uid://dx0ssnn50kqnl" path="res://components/hurt_box.gd" id="4_msovg"]
 [ext_resource type="Script" uid="uid://busegtelrw8nl" path="res://components/health_points.gd" id="4_twyc1"]
 [ext_resource type="Script" uid="uid://dsgnv8wpn1nk7" path="res://components/hit_box.gd" id="6_w4yt1"]
-[ext_resource type="Script" path="res://entities/enemies/components/behaviour/enemy_behaviour_controller.gd" id="7_behaviour_controller"]
+[ext_resource type="Script" uid="uid://iogfdijgs01h" path="res://entities/enemies/components/behaviour/enemy_behaviour_controller.gd" id="7_behaviour_controller"]
 
 [sub_resource type="Resource" id="Resource_enemy_stats"]
 script = ExtResource("2_enemy_stats_script")
@@ -29,7 +29,6 @@ tracks/0/keys = {
 [sub_resource type="Animation" id="Animation_ipr6v"]
 resource_name = "attack"
 length = 0.5
-loop_mode = 0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -66,7 +65,7 @@ script = ExtResource("1_wqcwe")
 stats = SubResource("Resource_enemy_stats")
 debug_behaviour = null
 
-[node name="BehaviourController" type="Node" parent="."]
+[node name="BehaviourController" type="Node" parent="." unique_id=764280859]
 script = ExtResource("7_behaviour_controller")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1708583225]
@@ -80,17 +79,17 @@ shape = SubResource("RectangleShape2D_dkoe3")
 modulate = Color(0.86023587, 0, 0.24419636, 1)
 texture = ExtResource("1_owq46")
 
-[node name="HealthComponent" type="Node" parent="." unique_id=168985420]
-script = ExtResource("4_twyc1")
-
-[node name="HurtboxComponent" type="Area2D" parent="HealthComponent" unique_id=568989383 node_paths=PackedStringArray("health_points")]
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=568989383 node_paths=PackedStringArray("health_points")]
 collision_layer = 16
 collision_mask = 2
 script = ExtResource("4_msovg")
-health_points = NodePath("..")
+health_points = NodePath("../HealthComponent")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HealthComponent/HurtboxComponent" unique_id=573841636]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=573841636]
 shape = SubResource("RectangleShape2D_twyc1")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=168985420]
+script = ExtResource("4_twyc1")
 
 [node name="DetectionZone" type="Area2D" parent="." unique_id=437547878]
 

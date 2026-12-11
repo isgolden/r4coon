@@ -22,7 +22,7 @@ radius = 80.0
 script = ExtResource("2_enemy_script")
 stats = SubResource("Resource_ninja_stats")
 
-[node name="BehaviourController" parent="." index="0"]
+[node name="BehaviourController" parent="." index="0" unique_id=764280859]
 script = ExtResource("3_controller")
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1708583225]

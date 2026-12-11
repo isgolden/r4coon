@@ -1,16 +1,20 @@
 extends CharacterBody2D
 class_name enemy
 
+const DEATH_ANIMATION_DURATION: float = 0.35
+
 @export var stats: enemy_stats
 @export var behaviour: enemy_behaviour
 @export var debug_behaviour: bool = true
 
 @onready var health_component: HealthPoints = $HealthComponent
-@onready var hurtbox: Area2D = $HealthComponent/HurtboxComponent
+@onready var hurtbox: Area2D = $HurtboxComponent
 @onready var attack_animation_player: AnimationPlayer = $AnimationPlayer
 @onready var detection_shape: CollisionShape2D = $DetectionZone/CollisionShape2D
 @onready var attack_range_shape: CollisionShape2D = $AttackRange/CollisionShape2D
 @onready var behaviour_controller: enemy_behaviour_controller = $BehaviourController
+
+var _is_dying: bool = false
 
 var attack_direction: Vector2:
 	get:
@@ -46,6 +50,7 @@ func _ready() -> void:
 		push_error("Enemy scene is missing required setup nodes.")
 		return
 
+	health_component.died.connect(_on_died)
 	health_component.health = stats.max_health
 	attack_animation_player.speed_scale = stats.attack_speed
 	_configure_circle_shape_radius(detection_shape, stats.detection_zone, "DetectionZone")
@@ -59,6 +64,40 @@ func _ready() -> void:
 		hurtbox,
 		attack_animation_player
 	)
+
+
+func _on_died() -> void:
+	if _is_dying:
+		return
+
+	_is_dying = true
+	velocity = Vector2.ZERO
+	set_physics_process(false)
+	behaviour_controller.set_physics_process(false)
+	attack_animation_player.stop()
+	collision_layer = 0
+	collision_mask = 0
+
+	for node in find_children("*", "Area2D", true, false):
+		var area := node as Area2D
+		area.set_deferred("monitoring", false)
+		area.set_deferred("monitorable", false)
+
+	var death_tween := create_tween()
+	death_tween.set_parallel()
+	death_tween.tween_property(
+		self,
+		"scale",
+		Vector2.ZERO,
+		DEATH_ANIMATION_DURATION
+	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	death_tween.tween_property(
+		self,
+		"modulate:a",
+		0.0,
+		DEATH_ANIMATION_DURATION
+	)
+	death_tween.chain().tween_callback(queue_free)
 
 
 func _configure_circle_shape_radius(

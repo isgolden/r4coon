@@ -94,8 +94,6 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 			var attacker := source as Node2D
 			if attacker == null:
 				return
-			if not _state_machine.can_be_interrupted(_create_context(attacker, 0.0)):
-				return
 
 			_hitstun_target = attacker
 			_hitstun_remaining = maxf(_stats.hitstun_duration, 0.0)
@@ -115,7 +113,7 @@ func _physics_process(delta: float) -> void:
 
 	_enemy_body.velocity = Vector2.ZERO
 
-	if _behaviour == null:
+	if _behaviour == null and _hitstun_remaining <= 0.0:
 		_state_machine.reset(null, _create_context(null, delta))
 		attack_direction = Vector2.ZERO
 		_enemy_body.move_and_slide()
@@ -125,14 +123,9 @@ func _physics_process(delta: float) -> void:
 	var target: Node2D
 	var is_hitstunned := _hitstun_remaining > 0.0
 	if is_hitstunned:
-		_hitstun_remaining = maxf(_hitstun_remaining - delta, 0.0)
-		if _hitstun_remaining > 0.0:
-			next_state = _hurt_state
-			target = _hitstun_target
-		else:
-			is_hitstunned = false
-			_hitstun_target = null
-	else:
+		next_state = _hurt_state
+		target = _hitstun_target
+	elif _behaviour != null:
 		target = _find_target_in_range(_get_close_range())
 		if target != null:
 			next_state = _close_state
@@ -141,7 +134,10 @@ func _physics_process(delta: float) -> void:
 			if target != null:
 				next_state = _detect_state
 
-	_state_machine.update(next_state, _create_context(target, delta))
+	var context := _create_context(target, delta)
+	if is_hitstunned and _state_machine.current_state != _hurt_state:
+		_state_machine.transition_to(_hurt_state, context)
+	_state_machine.update(next_state, context)
 	attack_direction = _enemy_body.global_position.direction_to(_state_machine.current_target.global_position) \
 		if _state_machine.current_state == _get_attack_direction_state() \
 		and is_instance_valid(_state_machine.current_target) \
@@ -149,6 +145,10 @@ func _physics_process(delta: float) -> void:
 
 	if not is_hitstunned:
 		_enemy_body.velocity *= _stats.movement_speed
+	else:
+		_hitstun_remaining = maxf(_hitstun_remaining - delta, 0.0)
+		if _hitstun_remaining == 0.0:
+			_hitstun_target = null
 
 	_log_behaviour()
 	_enemy_body.move_and_slide()
