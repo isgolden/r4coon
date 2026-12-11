@@ -33,6 +33,7 @@ texture = ExtResource("2_abrql")
 
 [node name="WeaponDeck" parent="." unique_id=1471963205 instance=ExtResource("6_weapon_deck")]
 position = Vector2(64, 0)
+weapon_definitions_path = "res://entities/weapons/ranged weapons/definitions"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1736188463]
 script = ExtResource("4_bls4j")
