@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="r4coon"
-run/main_scene="uid://by30dx0a2ylu6"
+run/main_scene="uid://cobuqx6682abc"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
