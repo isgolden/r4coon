@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RangedWeaponDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" uid="uid://1rl6tc5a834d" path="res://entities/weapons/ranged weapons/ranged_weapon_definition.gd" id="1_definition"]
+[ext_resource type="PackedScene" path="res://entities/weapons/ranged weapons/projectile.tscn" id="2_projectile"]
+
+[resource]
+script = ExtResource("1_definition")
+id = &"training_rifle"
+display_name = "Training Rifle"
+projectile_scene = ExtResource("2_projectile")
+base_damage = 1.0
+projectile_speed = 400.0
+fire_rate = 4.0
+projectile_lifetime = 4.0
