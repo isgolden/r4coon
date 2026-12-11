@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_i54n2")
 max_health = 3.0
-movement_speed = 240.0
+movement_speed = 360.0
 detection_zone = 1000.0
 max_rotation_speed = 8.0
 metadata/_custom_type_script = "uid://5xw3yskh1tgu"
