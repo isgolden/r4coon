@@ -7,26 +7,20 @@
 [ext_resource type="Resource" uid="uid://djdnsktxx5va3" path="res://entities/enemies/enemy types/charger/components/stats/charger_enemy_stats.tres" id="5_charger_stats"]
 [ext_resource type="AnimationLibrary" uid="uid://d3k3cm8e2jewp" path="res://entities/enemies/enemy types/charger/components/animations/animations_charger.res" id="5_qe5wi"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_d3m38"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_71mgs"]
 radius = 150.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_d3m38"]
 
 [node name="Charger" unique_id=703497338 instance=ExtResource("1_base")]
 script = ExtResource("2_enemy_script")
 stats = ExtResource("5_charger_stats")
 
-[node name="BehaviourController" parent="." index="0"]
+[node name="BehaviourController" parent="." index="0" unique_id=764280859]
 script = ExtResource("4_controller")
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=1708583225]
 libraries/animations_charger = ExtResource("5_qe5wi")
-
-[node name="Attack" parent="." index="7" unique_id=1400081767]
-position = Vector2(0, 0)
-
-[node name="CollisionShape2D" parent="Attack/HitBox" parent_id_path=PackedInt32Array(1540015141) index="0" unique_id=1595076553]
-shape = SubResource("CircleShape2D_71mgs")
 
 [node name="ChargeHitBox" type="Area2D" parent="." index="8" unique_id=45289362]
 collision_layer = 8
@@ -36,3 +30,9 @@ script = ExtResource("3_hit_box")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ChargeHitBox" index="0" unique_id=1374830721]
 shape = SubResource("CircleShape2D_d3m38")
 disabled = true
+
+[node name="Attack" parent="." index="9" unique_id=1400081767]
+position = Vector2(0, 0)
+
+[node name="CollisionShape2D" parent="Attack/HitBox" parent_id_path=PackedInt32Array(1540015141) index="0" unique_id=1595076553]
+shape = SubResource("CircleShape2D_71mgs")

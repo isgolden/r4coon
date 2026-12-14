@@ -8,7 +8,6 @@
 
 [sub_resource type="Resource" id="Resource_ninja_stats"]
 script = ExtResource("4_stats_script")
-teleport_spacing = 100.0
 max_health = 5.0
 movement_speed = 150.0
 hitstun_duration = 0.5
