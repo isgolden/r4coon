@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://busegtelrw8nl" path="res://components/health_points.gd" id="4_bls4j"]
 [ext_resource type="Script" uid="uid://dx0ssnn50kqnl" path="res://components/hurt_box.gd" id="5_fkugw"]
 [ext_resource type="PackedScene" path="res://entities/weapons/weapon_deck.tscn" id="6_weapon_deck"]
+[ext_resource type="Script" path="res://entities/cards/card_deck.gd" id="7_card_deck"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n1hwo"]
 size = Vector2(64, 64)
@@ -37,3 +38,22 @@ weapon_definitions_path = "res://entities/weapons/melee weapons/definitions"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1736188463]
 script = ExtResource("4_bls4j")
+
+[node name="CardDeck" type="Node" parent="." unique_id=2048470013]
+script = ExtResource("7_card_deck")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1967262731]
+
+[node name="SpellButton" type="Button" parent="CanvasLayer" unique_id=1773309416]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -176.0
+offset_top = -72.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Spell"
