@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://b8m1wbj082mye" path="res://entities/weapons/weapon_deck.gd" id="1_deck"]
 [ext_resource type="Script" uid="uid://bb4og37dwy531" path="res://entities/weapons/weapon_socket.gd" id="2_socket"]
+[ext_resource type="Resource" path="res://entities/weapons/starting_decks/training_deck.tres" id="3_starting_deck"]
 
 [node name="WeaponDeck" type="Node2D" unique_id=1172633517]
 script = ExtResource("1_deck")
+starting_deck = ExtResource("3_starting_deck")
 
 [node name="WeaponSocket" type="Node2D" parent="." unique_id=1257122542]
 script = ExtResource("2_socket")

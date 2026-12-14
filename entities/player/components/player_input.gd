@@ -1,6 +1,7 @@
 class_name input_handler
 
 signal attack_pressed
+signal spell_pressed
 
 @export var pStats : player_stats
 
@@ -14,6 +15,8 @@ var dis = 0;
 func handle_input() -> void:
 	if Input.is_action_just_pressed("attack"):
 		attack_pressed.emit()
+	if Input.is_action_just_pressed("use_spell"):
+		spell_pressed.emit()
 
 	mVec = Input.get_vector("left","right","up","down");
 	if mVec.is_zero_approx():
