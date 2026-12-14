@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://oi3pp8leom55" path="res://entities/weapons/melee weapons/melee_weapon_definition.gd" id="1_definition"]
 [ext_resource type="Texture2D" uid="uid://dhuwr1o737p35" path="res://assets/placeholders/306121.svg" id="2_texture"]
+[ext_resource type="PackedScene" uid="uid://d2nhctflubgkw" path="res://entities/weapons/melee weapons/melee_weapon.tscn" id="3_weapon_scene"]
 
 [resource]
 script = ExtResource("1_definition")
@@ -9,3 +10,4 @@ id = &"training_blade"
 display_name = "Training Blade"
 texture = ExtResource("2_texture")
 card = ExtResource("2_texture")
+weapon_scene = ExtResource("3_weapon_scene")

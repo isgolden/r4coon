@@ -10,22 +10,19 @@ var handleInp : input_handler = inputHandler.new();
 @onready var healthComp = $HealthComponent;
 @onready var weapon_deck: WeaponDeck = $WeaponDeck
 @onready var card_deck: CardDeck = $CardDeck
-@onready var spell_button: Button = $CanvasLayer/SpellButton
 
 func _ready():
 	add_to_group(GroupNames.PLAYER)
 	handleInp.pStats = stats;
 	handleInp.attack_pressed.connect(attack)
-	spell_button.pressed.connect(card_deck.use_spell_card)
-	card_deck.spell_cards_changed.connect(_refresh_spell_button)
-	_refresh_spell_button()
+	handleInp.spell_pressed.connect(use_spell)
 	healthComp.health = stats.maxHealth; # i think this is what you mean, better to depend on one stat block rather than share it right?
 
 func attack() -> bool:
 	return weapon_deck.attack()
 
-func _refresh_spell_button() -> void:
-	spell_button.disabled = card_deck.spell_cards.is_empty()
+func use_spell() -> bool:
+	return card_deck.use_spell_card()
 
 func _physics_process(delta: float) -> void:
 	if not handleInp.mVec.is_zero_approx():

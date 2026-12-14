@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WeaponDeckDefinition" format=3 uid="uid://cfsimvotfbpyp"]
+
+[ext_resource type="Script" uid="uid://e3lwnilbxlxy" path="res://entities/weapons/weapon_deck_definition.gd" id="1_deck"]
+[ext_resource type="Script" uid="uid://g57vwfegbncd" path="res://entities/weapons/weapon_definition.gd" id="2_weapon_definition"]
+[ext_resource type="Resource" uid="uid://redbmw5mthbm" path="res://entities/weapons/definitions/training_blade.tres" id="3_training_blade"]
+[ext_resource type="Resource" uid="uid://dl5qi2n2httmd" path="res://entities/weapons/definitions/training_rifle.tres" id="4_1pqca"]
+
+[resource]
+script = ExtResource("1_deck")
+weapons = Array[ExtResource("2_weapon_definition")]([ExtResource("3_training_blade"), ExtResource("4_1pqca")])
+attack_cycle_cooldown = 1.0

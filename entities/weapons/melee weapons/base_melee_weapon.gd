@@ -1,9 +1,7 @@
 class_name BaseMeleeWeapon
-extends Node2D
+extends BaseWeapon
 
 const BASE_SWING_DURATION: float = 0.4
-
-@export var definition: MeleeWeaponDefinition
 
 @onready var visuals: Sprite2D = $Visuals
 @onready var hitbox: HitBox = $Hitbox
@@ -13,34 +11,47 @@ const BASE_SWING_DURATION: float = 0.4
 
 
 func _ready() -> void:
-	if definition == null:
+	if not definition is MeleeWeaponDefinition:
+		push_error("MeleeWeapon requires a MeleeWeaponDefinition.")
 		return
 
-	if definition.texture != null:
-		visuals.texture = definition.texture
-	hitbox.damage = definition.base_damage
+	var melee_definition := definition as MeleeWeaponDefinition
+	if melee_definition.texture != null:
+		visuals.texture = melee_definition.texture
+	hitbox.damage = melee_definition.base_damage
 	if hitbox_shape.shape is RectangleShape2D:
 		var shape := hitbox_shape.shape.duplicate() as RectangleShape2D
-		shape.size.x = definition.reach
+		shape.size.x = melee_definition.reach
 		hitbox_shape.shape = shape
-		hitbox_shape.position.x = definition.reach / 2.0
-	if definition.swing_sound != null:
-		swing_sound.stream = definition.swing_sound
+		hitbox_shape.position.x = melee_definition.reach / 2.0
+	if melee_definition.swing_sound != null:
+		swing_sound.stream = melee_definition.swing_sound
+	animation_player.animation_finished.connect(_on_animation_finished)
 
 
-func swing() -> void:
-	if definition != null and definition.swing_duration <= 0.0:
+func attack() -> bool:
+	if not definition is MeleeWeaponDefinition:
+		push_error("MeleeWeapon requires a MeleeWeaponDefinition.")
+		return false
+
+	var melee_definition := definition as MeleeWeaponDefinition
+	if melee_definition.swing_duration <= 0.0:
 		push_error("MeleeWeaponDefinition swing_duration must be greater than zero.")
-		return
-	if definition != null and definition.base_speed <= 0.0:
+		return false
+	if melee_definition.base_speed <= 0.0:
 		push_error("MeleeWeaponDefinition base_speed must be greater than zero.")
-		return
+		return false
 
-	var duration := BASE_SWING_DURATION
-	var speed := 1.0
-	if definition != null:
-		duration = definition.swing_duration
-		speed = definition.base_speed
-	animation_player.play(&"swing", -1.0, BASE_SWING_DURATION / duration * speed)
+	animation_player.play(
+		&"swing",
+		-1.0,
+		BASE_SWING_DURATION / melee_definition.swing_duration * melee_definition.base_speed
+	)
 	if swing_sound.stream != null:
 		swing_sound.play()
+	return true
+
+
+func _on_animation_finished(animation_name: StringName) -> void:
+	if animation_name == &"swing":
+		attack_finished.emit()
