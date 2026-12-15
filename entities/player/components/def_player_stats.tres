@@ -5,4 +5,7 @@
 [resource]
 script = ExtResource("1_r1oim")
 mvSpeed = 15.0
+dashDistance = 200.0
+dashSpeed = 800.0
+dashCooldown = 1.0
 metadata/_custom_type_script = "uid://bbyysbxrnawy8"
