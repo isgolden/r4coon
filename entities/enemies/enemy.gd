@@ -13,6 +13,7 @@ const DEATH_ANIMATION_DURATION: float = 0.35
 @onready var detection_shape: CollisionShape2D = $DetectionZone/CollisionShape2D
 @onready var attack_range_shape: CollisionShape2D = $AttackRange/CollisionShape2D
 @onready var behaviour_controller: enemy_behaviour_controller = $BehaviourController
+@onready var loot_drop: LootDrop = $LootDrop
 
 var _is_dying: bool = false
 
@@ -46,11 +47,18 @@ func _ready() -> void:
 	if stats == null:
 		push_error("Enemy requires an enemy_stats resource.")
 		return
-	if health_component == null or hurtbox == null or attack_animation_player == null or behaviour_controller == null:
+	if (
+		health_component == null
+		or hurtbox == null
+		or attack_animation_player == null
+		or behaviour_controller == null
+		or loot_drop == null
+	):
 		push_error("Enemy scene is missing required setup nodes.")
 		return
 
 	health_component.died.connect(_on_died)
+	health_component.died.connect(loot_drop.drop_ink)
 	health_component.health = stats.max_health
 	attack_animation_player.speed_scale = stats.attack_speed
 	_configure_circle_shape_radius(detection_shape, stats.detection_zone, "DetectionZone")
