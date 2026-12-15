@@ -25,6 +25,7 @@ func attack() -> bool:
 	return weapon_deck.attack()
 
 func use_spell() -> bool:
+	print("use spell called")
 	return card_deck.use_spell_card()
 
 
