@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bdjk7m3q2wapn"]
+
+[ext_resource type="Script" path="res://entities/player/mana_manager.gd" id="1_mana_manager"]
+[ext_resource type="Resource" path="res://entities/player/mana_manager_stats.tres" id="2_mana_manager_stats"]
+
+[node name="ManaManager" type="Node"]
+script = ExtResource("1_mana_manager")
+stats = ExtResource("2_mana_manager_stats")
+
+[node name="RegenerationTimer" type="Timer" parent="."]
+wait_time = 0.5

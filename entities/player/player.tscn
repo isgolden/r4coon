@@ -5,9 +5,12 @@
 [ext_resource type="Resource" uid="uid://cm350257nr2ov" path="res://entities/player/components/def_player_stats.tres" id="2_sglur"]
 [ext_resource type="Script" uid="uid://busegtelrw8nl" path="res://components/health_points.gd" id="4_bls4j"]
 [ext_resource type="Script" uid="uid://dx0ssnn50kqnl" path="res://components/hurt_box.gd" id="5_fkugw"]
-[ext_resource type="PackedScene" path="res://entities/weapons/weapon_deck.tscn" id="6_weapon_deck"]
-[ext_resource type="Script" path="res://entities/cards/card_deck.gd" id="7_card_deck"]
-[ext_resource type="PackedScene" path="res://entities/player/pick up/pickup_collector.tscn" id="8_pickup_collector"]
+[ext_resource type="PackedScene" uid="uid://dnmeolvdvrj4i" path="res://entities/weapons/weapon_deck.tscn" id="6_weapon_deck"]
+[ext_resource type="Script" uid="uid://c6brls7oyv0kj" path="res://entities/cards/card_deck.gd" id="7_card_deck"]
+[ext_resource type="Script" uid="uid://f55dj2ee01yc" path="res://entities/cards/card_definition.gd" id="8_7thud"]
+[ext_resource type="PackedScene" uid="uid://d2g4v1p3k7m8" path="res://entities/player/pick up/pickup_collector.tscn" id="8_pickup_collector"]
+[ext_resource type="Resource" path="res://entities/cards/test_card.tres" id="9_a1qjk"]
+[ext_resource type="PackedScene" uid="uid://bdjk7m3q2wapn" path="res://entities/player/mana_manager.tscn" id="9_mana_manager"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n1hwo"]
 size = Vector2(64, 64)
@@ -39,9 +42,14 @@ position = Vector2(64, 0)
 [node name="HealthComponent" type="Node" parent="." unique_id=1736188463]
 script = ExtResource("4_bls4j")
 
-[node name="CardDeck" type="Node" parent="." unique_id=2048470013]
+[node name="CardDeck" type="Node" parent="." unique_id=2048470013 node_paths=PackedStringArray("mana_manager")]
 script = ExtResource("7_card_deck")
+draw_pile = Array[ExtResource("8_7thud")]([ExtResource("9_a1qjk"), ExtResource("9_a1qjk")])
+mana_manager = NodePath("../ManaManager")
 
 [node name="PickupCollector" parent="." unique_id=270590932 instance=ExtResource("8_pickup_collector")]
 
+[node name="ManaManager" parent="." unique_id=562211061 instance=ExtResource("9_mana_manager")]
+
 [connection signal="ink_collected" from="PickupCollector" to="." method="add_ink"]
+[connection signal="mana_depleted" from="ManaManager" to="CardDeck" method="_on_mana_depleted"]
