@@ -11,6 +11,9 @@ var handleInp : input_handler = inputHandler.new();
 @onready var weapon_deck: WeaponDeck = $WeaponDeck
 @onready var card_deck: CardDeck = $CardDeck
 
+var total_ink: float = 0.0
+
+
 func _ready():
 	add_to_group(GroupNames.PLAYER)
 	handleInp.pStats = stats;
@@ -23,6 +26,16 @@ func attack() -> bool:
 
 func use_spell() -> bool:
 	return card_deck.use_spell_card()
+
+
+func add_ink(amount: float) -> void:
+	if amount < 0.0:
+		push_error("Ink amount cannot be negative.")
+		return
+
+	total_ink += amount
+	print("Ink collected: ", total_ink)
+
 
 func _physics_process(delta: float) -> void:
 	if not handleInp.mVec.is_zero_approx():

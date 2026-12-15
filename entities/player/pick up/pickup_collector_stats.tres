@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PickupCollectorStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://entities/player/pick up/pickup_collector_stats.gd" id="1_pickup_collector_stats"]
+
+[resource]
+script = ExtResource("1_pickup_collector_stats")
+pickup_range = 150.0
